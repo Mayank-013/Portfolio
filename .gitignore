@@ -17,3 +17,6 @@ dist/
 # Logs / cache
 *.log
 .vite/
+
+# Personal resumes (keep local, never push)
+public/resumes/
