@@ -1,0 +1,243 @@
+@import "tailwindcss";
+@import "@fontsource/outfit/300.css";
+@import "@fontsource/outfit/400.css";
+@import "@fontsource/outfit/500.css";
+@import "@fontsource/outfit/600.css";
+@import "@fontsource/outfit/700.css";
+@import "@fontsource/outfit/800.css";
+
+@theme {
+  --font-sans: "Outfit", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", monospace;
+  --color-armory-black: #0a0a0a;
+  --color-armory-ink: #111111;
+  --color-armory-panel: #141414;
+  --color-armory-border: rgba(255, 255, 255, 0.08);
+  --color-armory-muted: #737373;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: auto; }
+
+body {
+  font-family: var(--font-sans);
+  background: #0a0a0a;
+  color: #f5f5f5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes floatYRot {
+  0%, 100% { transform: translateY(0) rotateY(-8deg) rotateX(4deg); }
+  50% { transform: translateY(-16px) rotateY(-12deg) rotateX(7deg); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 0.65; transform: scale(1.06); }
+}
+
+@keyframes blobDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(36px, -28px) scale(1.06); }
+  66% { transform: translate(-28px, 18px) scale(0.96); }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes marqueeReverse {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes nodePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.2), 0 12px 40px rgba(0,0,0,0.5); }
+  50% { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0), 0 12px 40px rgba(0,0,0,0.5); }
+}
+
+@keyframes dashFlow {
+  to { stroke-dashoffset: -24; }
+}
+
+.animate-float { animation: floatY 6.5s ease-in-out infinite; }
+.animate-float-rot { animation: floatYRot 7.5s ease-in-out infinite; transform-style: preserve-3d; }
+.animate-spin-slow { animation: spinSlow 24s linear infinite; }
+.animate-spin-reverse { animation: spinReverse 18s linear infinite; }
+.animate-pulse-glow { animation: pulseGlow 4.5s ease-in-out infinite; }
+.animate-blob-drift { animation: blobDrift 20s ease-in-out infinite; }
+.animate-blob-drift-2 { animation: blobDrift 26s ease-in-out infinite reverse; }
+.animate-node-pulse { animation: nodePulse 2.6s ease-out infinite; }
+.animate-dash-flow { animation: dashFlow 1.2s linear infinite; }
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 55s linear infinite;
+}
+
+.marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: marqueeReverse 65s linear infinite;
+}
+
+.marquee-track-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee 75s linear infinite;
+}
+
+.marquee-fade {
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-float-rot,
+  .animate-spin-slow,
+  .animate-spin-reverse,
+  .animate-pulse-glow,
+  .animate-blob-drift,
+  .animate-blob-drift-2,
+  .animate-node-pulse,
+  .animate-dash-flow,
+  .marquee-track,
+  .marquee-track-reverse,
+  .marquee-track-slow {
+    animation: none !important;
+  }
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  /* blur values overridden later for perf; keep base look */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.glass-card {
+  background: rgba(18, 18, 18, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.fade-text {
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.label-caps {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: rgba(115, 115, 115, 0.95);
+}
+
+.display-xl {
+  font-size: clamp(2.75rem, 7.2vw, 5.5rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+.display-lg {
+  font-size: clamp(2rem, 4.6vw, 3.35rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.section-pad {
+  padding-block: clamp(5rem, 11vw, 9.5rem);
+}
+
+.container-armory {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
+}
+
+/* Subtle site-wide grain like the reference */
+.site-grain,
+.noise-overlay {
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.site-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  opacity: 0.03;
+  mix-blend-mode: overlay;
+}
+
+/* Pause CSS infinite loops when a section is offscreen */
+.anim-paused,
+.anim-paused * {
+  animation-play-state: paused !important;
+}
+
+/* Disabled: content-visibility delayed paint/ScrollTrigger until after scroll-past */
+.cv-auto {
+  content-visibility: visible;
+}
+
+.contain-section {
+  contain: none;
+}
+
+@media (max-width: 640px) {
+  .hide-mobile { display: none !important; }
+  .section-pad {
+    padding-block: clamp(3.75rem, 12vw, 5.5rem);
+  }
+
+  .glass-panel,
+  .glass-card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .project-row .project-image-fx {
+    filter: none !important;
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-paused,
+  .anim-paused * {
+    animation: none !important;
+  }
+}
